@@ -1,32 +1,47 @@
-[← Case index](../README.md) &nbsp; / &nbsp; [Interactive replay ↗](https://alexlxy1201.github.io/engineering-portfolio/leads.html#demo)
+[← All projects](../README.md) · [中文](leads.zh-CN.md) · **[Open interactive case ↗](https://alexlxy1201.github.io/engineering-portfolio/leads.html)**
 
-# 01 · Creator operations
+# X9 AI · Creator partnerships
 
-**When should the dashboard refresh its totals?** &nbsp; · &nbsp; FastAPI · SQLAlchemy
+**Creator discovery, matching and automated outreach**
 
-A team reviews creator profiles from several sources. A cached count keeps the dashboard fast, but the next read after an import needs to reflect the write. A cancelled import should leave the original count intact.
+X9 merges creator profiles collected by a browser extension and suggests how to collaborate. Once a reviewer chooses a creator, AI helps draft an invitation. Replies automatically update follow-up tasks.
+
+[![Concept illustration of creator intake, matching, review and outreach.](../x9/assets/x9-system-hero.png)](https://alexlxy1201.github.io/engineering-portfolio/leads.html)
+
+**[Compare matches ↗](https://alexlxy1201.github.io/engineering-portfolio/leads.html#match)** · [Replay workflow ↗](https://alexlxy1201.github.io/engineering-portfolio/leads.html#demo) · [Sanitized run record](../traces/leads.json)
+
+## What changes a match?
+
+Each comparison changes one group of inputs for the same synthetic creator. The matching service proposes a format. The operator decides whether to invite the creator.
+
+| Input | Recommendation | Interpretation |
+| --- | --- | --- |
+| Full profile | Offer a gifted review | Creator A mentions a storefront and a discount code. The system suggests a product review. The operator decides whether to invite the creator. |
+| Remove sales cues | Try an affiliate offer | With the same contact and video title, removing sales references from the bio and video description changes the suggestion from a gifted review to an affiliate trial. |
+| Remove contact | Hold outreach | Restoring the sales cues and removing only the contact details keeps the profile available for review. Outreach is on hold. |
+
+## From discovery to follow-up
+
+**1. Collect and merge**　Three observations arrive in order A, B, A. The last updates A’s video information. All three observations remain available, with two distinct profiles.
+
+**2. Match creators**　A has sales signals and a contact method. B has no contact details, so the system advises against outreach. In this scenario the reviewer selects A.
+
+**3. Draft with AI**　Mock draft · “Hi Creator A, I enjoyed “My everyday finds”. Would you like to try a sample for a review?” A template also works when no model is configured.
+
+**4. Handle a reply**　A simulated send opens a reminder. A simulated reply closes it and creates one task for the owner to review the response.
+
+**5. Confirm partnership**　A simulated agreement closes the reply task. Only the sample shipment task remains open. The replay ends before fulfillment.
+
+> The local services merged profiles, computed matches, assembled drafts and updated tasks. Inputs were synthetic, the model response was mocked and communication events were simulated. No external collection, email or shipping took place.
 
 ## My contribution
 
-- I led the platform architecture and built the ingestion and review workflow, from normalizing and merging profiles to recommending creators for follow-up.
-- I coupled invalidation of affected summaries to the database transaction. I also refreshed objects already held by the session and tested expiry, rollback and unrelated metrics.
+I led the system design and built the intake, deduplication and recommendation workflow. Reviewers can check source material and the reason for a match before assigning follow-up.
 
-## Architecture
+## System architecture
 
-![Creator operations](../assets/leads.svg)
+![Concept illustration of creator intake, matching, review and outreach.](../assets/leads.svg)
 
-Profile intake writes observations. A write marks the corresponding summary stale inside the transaction. The dashboard can reuse a valid snapshot or rebuild it from committed data.
+Each source observation is kept with the profile. Matching records a rationale for review. Once the owner prepares an invitation, conversation events update follow-up tasks.
 
-## Recorded run
-
-The snapshot service ran against isolated SQLite storage. The count is a test aggregate over synthetic observations. External collection and email were disabled.
-
-| Step | Observed behavior | Readout |
-|---|---|---|
-| 1. Read the baseline | One synthetic observation is stored and its count is cached. | Visible rows **1** · Cache state **Valid** · Fresh count **1** |
-| 2. Stage a write | The transaction sees two rows. A fresh lookup stops returning the old count. | Visible rows **2** · Cache state **Stale** · Fresh count **—** |
-| 3. Roll back | The second row disappears. The original count becomes valid again without a recount. | Visible rows **1** · Cache state **Valid** · Fresh count **1** |
-| 4. Commit a new row | A different write commits. The previous snapshot stays stale until the next read. | Visible rows **2** · Cache state **Stale** · Fresh count **—** |
-| 5. Refresh the summary | A fresh read rebuilds the summary. The cache and the two stored rows now agree. | Visible rows **2** · Cache state **Valid** · Fresh count **2** |
-
-[Sanitized run data · JSON](../traces/leads.json)
+[Product and design notes](../x9/README.md) · [Workflow design](../x9/docs/workflow-design.md) · [Appendix · Dashboard consistency](https://github.com/Alexlxy1201/engineering-portfolio/blob/6e5dd4ac5a4057e2bedced7a6397364529f2310e/cases/leads.md)

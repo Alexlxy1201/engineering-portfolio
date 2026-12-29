@@ -3,37 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="运营人员在同一看板查看多个来源的达人档案。缓存能减少重复计算，但导入后应及时更新统计。如果导入撤销，原来的统计应继续有效。">
-<title>达人运营平台 · 工程作品集 · Alexlxy1201</title>
+<meta name="description" content="AI 达人采集、智能匹配与自动化客户开发 · 采集插件把达人资料汇入 X9。系统合并重复档案，根据内容和带货信号推荐合作方式。团队选定人选后，AI 辅助起草邀约，系统自动跟进回复。">
+<title>X9 AI 达人运营平台 · AI 达人采集、智能匹配与自动化客户开发</title>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <script defer src="../controls.js"></script>
+<link rel="stylesheet" href="../x9.css">
+<script defer src="../x9.js"></script>
 </head>
-<body>
+<body class="x9">
 <a href="#main" class="skip">跳至正文</a>
 <header><nav class="wrap">
 <a class="brand" href="index.html"><img src="../assets/mark.svg" width="32" height="33" alt="">Alexlxy1201</a>
 <div class="navlinks">
 <a class="lang" href="../leads.html" lang="en">English</a>
-<a class="git" href="https://github.com/Alexlxy1201/engineering-portfolio"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-4c0-1 .3-1.5.8-2-3-.3-6.3-1.3-6.3-6A4.9 4.9 0 0 1 5 5.5C4.6 4.5 4.8 3 5 2.5c1 0 2.5.6 3.7 1.4a12.9 12.9 0 0 1 6.6 0c1.2-.8 2.7-1.4 3.7-1.4 .2 .5 .4 2 0 3A4.9 4.9 0 0 1 20.5 9c0 4.7-3.3 5.7-6.3 6 .5.5.8 1 .8 2v4M9 19c-5 1-4-2-6-2.5"/></svg> GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a class="git" href="https://github.com/Alexlxy1201/engineering-portfolio/blob/main/cases/leads.zh-CN.md"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-4c0-1 .3-1.5.8-2-3-.3-6.3-1.3-6.3-6A4.9 4.9 0 0 1 5 5.5C4.6 4.5 4.8 3 5 2.5c1 0 2.5.6 3.7 1.4a12.9 12.9 0 0 1 6.6 0c1.2-.8 2.7-1.4 3.7-1.4 .2 .5 .4 2 0 3A4.9 4.9 0 0 1 20.5 9c0 4.7-3.3 5.7-6.3 6 .5.5.8 1 .8 2v4M9 19c-5 1-4-2-6-2.5"/></svg> GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </div></nav></header>
 <main class="wrap" id="main"><div class="backrow"><a href="index.html#works"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>全部项目</a><span>01 / 05</span></div>
-<section class="lead">
-<div><div class="eyebrow">达人运营平台</div>
-<h1>新数据写入后，看板何时刷新？</h1><p>运营人员在同一看板查看多个来源的达人档案。缓存能减少重复计算，但导入后应及时更新统计。如果导入撤销，原来的统计应继续有效。</p><span class="stack">FastAPI · SQLAlchemy</span></div>
-<aside><h2>我的技术贡献</h2><ul><li>我主导平台架构设计，开发资料接入、清洗去重和推荐流程，让运营人员能在同一处复核档案并跟进。</li><li>我让受影响的统计快照随业务写入在同一事务中失效，修复会话复用旧对象的问题，并验证了到期重算、事务回滚和无关指标不受影响。</li></ul></aside>
+<section class="xhead">
+<div><div class="eyebrow">X9 AI 达人运营平台</div>
+<h1>达人采集与智能匹配<br><em>自动化客户开发</em></h1>
+<p>采集插件把达人资料汇入 X9。系统合并重复档案，根据内容和带货信号推荐合作方式。团队选定人选后，AI 辅助起草邀约，系统自动跟进回复。</p>
+<div class="xlinks"><a href="#match">切换匹配条件 ↓</a><a href="#demo">查看跟进回放 ↓</a></div></div>
+<img class="xhero" src="../x9/assets/x9-system-hero.png" alt="达人资料进入档案库，经过匹配、复核，再进入邀约和跟进流程。产品流程示意图。" width="1672" height="941">
 </section>
+<section class="try" id="match" aria-labelledby="match-title">
+<div class="sectiontitle"><h2 id="match-title">同一位达人，为什么合作建议会变？</h2><span>合成档案 · 本地运行结果</span></div>
+<div class="lab">
+<div class="labintro"><h3>达人 A · 生活好物分享</h3><p>切换一项资料，对比同一位达人的三次离线匹配结果。</p>
+<div class="options" role="group" aria-label="切换匹配条件"><button type="button" aria-controls="result-0" aria-pressed="false">完整档案</button><button type="button" aria-controls="result-1" aria-pressed="false">去掉带货信息</button><button type="button" aria-controls="result-2" aria-pressed="false">去掉联系方式</button></div></div>
+<div class="outcomes" aria-live="polite" aria-atomic="true"><article id="result-0"><strong>可联系 · 有带货信号</strong><h3>邀请参与赠品测评</h3><p>达人 A 的简介提到店铺，视频描述里出现折扣码。系统建议先寄样试用，由运营人员决定是否发出邀约。</p></article><article id="result-1"><strong>可联系 · 缺少带货信号</strong><h3>改为试行佣金合作</h3><p>保留同一位达人的联系方式和视频标题，移除简介与视频描述中的带货信息。系统把合作建议从赠品测评改为佣金试推。</p></article><article id="result-2"><strong>无联系方式 · 有带货信号</strong><h3>暂不联系</h3><p>恢复原来的带货信息，只去掉联系方式。系统保留档案并标记待补全，运营人员可以稍后复核。</p></article></div>
+</div></section>
 <section class="demo" id="demo">
-<div class="sectiontitle"><h2>功能回放</h2><a href="../traces/leads.json">运行记录 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="sectiontitle"><h2>客户跟进回放</h2><a href="../traces/leads.json">运行记录 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<p class="runintro">这段回放使用达人 A 的完整档案。上方的对照选项只改变匹配结果展示。</p>
 <div class="player">
-<div class="tracks" aria-label="回放步骤"><button data-go="0"><span>01</span>读取初值</button><button data-go="1"><span>02</span>写入未提交记录</button><button data-go="2"><span>03</span>撤销写入</button><button data-go="3"><span>04</span>提交新记录</button><button data-go="4"><span>05</span>刷新统计</button></div>
+<div class="tracks" aria-label="回放步骤"><button data-go="0" aria-label="1. 采集与去重"><span>01</span>采集与去重</button><button data-go="1" aria-label="2. 智能匹配"><span>02</span>智能匹配</button><button data-go="2" aria-label="3. AI 邀约草稿"><span>03</span>AI 邀约草稿</button><button data-go="3" aria-label="4. 回复与跟进"><span>04</span>回复与跟进</button><button data-go="4" aria-label="5. 合作确认"><span>05</span>合作确认</button></div>
 <div class="monitor"><div class="status"><span>实际运行 · 合成数据</span><span class="count"></span></div>
-<div aria-live="polite" aria-atomic="true"><section data-frame="0" class="frame"><h3>读取初值</h3><dl><div><dt>可见行数</dt><dd class="">1</dd></div><div><dt>缓存状态</dt><dd class="">有效</dd></div><div><dt>有效计数</dt><dd class="">1</dd></div></dl><p>数据库中有一条合成观察记录，快照缓存了计数。</p></section><section data-frame="1" class="frame alert"><h3>写入未提交记录</h3><dl><div><dt>可见行数</dt><dd class="">2</dd></div><div><dt>缓存状态</dt><dd class="">失效</dd></div><div><dt>有效计数</dt><dd class="">—</dd></div></dl><p>事务内可见两行。此时查询有效快照已无法读出旧计数。</p></section><section data-frame="2" class="frame"><h3>撤销写入</h3><dl><div><dt>可见行数</dt><dd class="">1</dd></div><div><dt>缓存状态</dt><dd class="">有效</dd></div><div><dt>有效计数</dt><dd class="">1</dd></div></dl><p>第二行消失，原快照恢复有效，无需重算。</p></section><section data-frame="3" class="frame alert"><h3>提交新记录</h3><dl><div><dt>可见行数</dt><dd class="">2</dd></div><div><dt>缓存状态</dt><dd class="">失效</dd></div><div><dt>有效计数</dt><dd class="">—</dd></div></dl><p>另一次写入成功提交，旧快照继续保持失效状态。</p></section><section data-frame="4" class="frame"><h3>刷新统计</h3><dl><div><dt>可见行数</dt><dd class="">2</dd></div><div><dt>缓存状态</dt><dd class="">有效</dd></div><div><dt>有效计数</dt><dd class="">2</dd></div></dl><p>读取触发重算，快照计数与已保存的两行记录一致。</p></section></div>
+<div aria-live="polite" aria-atomic="true"><section data-frame="0" class="frame"><h3>同一达人只建一份档案</h3><dl><div><dt>采集记录</dt><dd class="compact">3</dd></div><div><dt>重复出现</dt><dd class="compact">1</dd></div><div><dt>达人档案</dt><dd class="compact">2</dd></div></dl><p>按 A、B、A 的顺序导入三条观察记录。第三条记录更新 A 的视频信息，保留来源记录，档案总数仍是两份。</p></section>
+<section data-frame="1" class="frame"><h3>谁适合收到邀约？</h3><dl><div><dt>达人 A</dt><dd class="compact">赠品测评</dd></div><div><dt>达人 B</dt><dd class="compact">暂缓</dd></div><div><dt>下一步</dt><dd class="compact">人工复核</dd></div></dl><p>A 的资料包含带货信号和联系方式，系统建议赠品测评。B 缺少联系方式，建议暂不联系。运营人员复核后选择 A。</p></section>
+<section data-frame="2" class="frame"><h3>用达人最近的视频开场</h3><dl><div><dt>目标</dt><dd class="compact">达人 A</dd></div><div><dt>模型回复</dt><dd class="compact">模拟</dd></div><div><dt>状态</dt><dd class="compact">未发送</dd></div></dl><p>模拟草稿译文「你好，A。看了你的《日常好物分享》，想邀请你试用样品并分享体验，有兴趣吗？」未配置模型时，系统仍能生成模板草稿。</p></section>
+<section data-frame="3" class="frame"><h3>收到回复后，关闭等待提醒</h3><dl><div><dt>模拟事件</dt><dd class="compact">已回复</dd></div><div><dt>原待办</dt><dd class="compact">关闭</dd></div><div><dt>新待办</dt><dd class="compact">处理回复</dd></div></dl><p>模拟发出邀约后，系统创建等待回复的提醒。再模拟收到回复，原提醒关闭，负责人收到一条处理回复的待办。</p></section>
+<section data-frame="4" class="frame"><h3>确认合作后，安排寄样</h3><dl><div><dt>已关闭</dt><dd class="compact">2</dd></div><div><dt>待处理</dt><dd class="compact">1</dd></div><div><dt>下一步</dt><dd class="compact">安排寄样</dd></div></dl><p>模拟双方确认合作，系统关闭处理回复的待办，只保留一条寄样任务。演示在创建任务后结束。</p></section>
+</div>
 <div class="transport"><button class="primary" data-play data-start="播放" data-pause="暂停" data-again="重播"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l14 9-14 9z" fill="currentColor" stroke="none"/></svg><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h3v16H7zm7 0h3v16h-3z" fill="currentColor" stroke="none"/></svg><span>播放</span></button><div class="progress" aria-hidden="true"><i></i></div><button data-dir="-1" aria-label="上一步"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button data-dir="1" aria-label="下一步"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div></div></div>
-<p class="caption">使用隔离的 SQLite 数据库运行快照服务，统计值来自合成观察记录的测试聚合。未运行外部采集或发信。</p></section>
+<p class="caption">本地服务用合成数据运行。采集输入、模型回复和沟通事件均为模拟，实际执行了档案合并、匹配、草稿组装和任务更新。未访问外部平台、发送邮件或寄送样品。</p></section>
 <section class="architecture"><div class="sectiontitle"><h2>系统架构</h2><a href="../assets/leads-zh.svg">查看大图 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7-7 7M3 14v7h7m-7 0 7-7"/></svg></a></div>
-<a class="diagram" href="../assets/leads-zh.svg"><picture><source media="(max-width: 740px)" width="420" height="440" srcset="../assets/leads-zh-mobile.svg"><img width="980" height="365" src="../assets/leads-zh.svg" alt="资料接入服务写入观察记录，事务内的写入监听器将对应统计标记为过期。看板可复用有效快照，也可根据已提交的数据重算。"></picture></a>
-<p class="caption">资料接入服务写入观察记录，事务内的写入监听器将对应统计标记为过期。看板可复用有效快照，也可根据已提交的数据重算。</p></section>
+<a class="diagram" href="../assets/leads-zh.svg"><picture><source media="(max-width: 740px)" width="420" height="620" srcset="../assets/leads-zh-mobile.svg"><img width="1120" height="386" src="../assets/leads-zh.svg" alt="达人资料进入档案库，经过匹配、复核，再进入邀约和跟进流程。产品流程示意图。"></picture></a>
+<p class="caption">档案库保存每次采集的来源。匹配服务生成推荐理由，负责人复核后准备邀约。沟通事件触发待办更新，避免回复后仍提醒等待。</p></section>
+<section class="xnotes"><div><h2>我的技术贡献</h2><p>我负责平台架构和采集链路，开发了档案清洗、去重与合作推荐流程。运营人员能在同一份档案里核对来源、查看推荐理由，再决定由谁跟进。</p></div>
+<div><h2>设计与验证</h2>
+<a href="https://github.com/Alexlxy1201/engineering-portfolio/blob/main/cases/leads.zh-CN.md">完整案例 ↗</a>
+<a href="https://github.com/Alexlxy1201/engineering-portfolio/blob/main/x9/docs/system-architecture.md">架构设计 ↗</a>
+<a href="https://github.com/Alexlxy1201/engineering-portfolio/blob/main/x9/docs/workflow-design.md">工作流程 ↗</a>
+<a href="https://github.com/Alexlxy1201/engineering-portfolio/tree/main/x9">全部设计文档 ↗</a></div></section>
 <a class="onward" href="ledger.html"><span>下一个项目</span> ERP 财务核算 <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></main>
 <footer class="wrap"><span>演示使用合成数据。私有系统使用功能名称，省略内部部署信息。</span>
 <a href="https://github.com/Alexlxy1201/engineering-portfolio">查看作品集仓库 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>

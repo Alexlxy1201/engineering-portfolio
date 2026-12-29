@@ -1,35 +1,52 @@
 {
   "synthetic": true,
-  "steps": [
+  "scope": "Offline service replay. Synthetic input, mock language model, simulated message and partnership events. No external collection, mail or fulfillment.",
+  "intake": {
+    "observations": 3,
+    "profiles": 2,
+    "actions": [
+      "inserted",
+      "inserted",
+      "updated"
+    ]
+  },
+  "profiles": {
+    "A": "gifted review",
+    "B": "hold outreach"
+  },
+  "comparison_on_A": [
     {
-      "event": "initial",
-      "rows": 1,
-      "cache": "valid",
-      "summary": 1
+      "scenario": "original",
+      "recommendation": "gifted review"
     },
     {
-      "event": "write",
-      "rows": 2,
-      "cache": "stale",
-      "summary": null
+      "scenario": "no_commerce",
+      "recommendation": "affiliate trial"
     },
     {
-      "event": "rollback",
-      "rows": 1,
-      "cache": "valid",
-      "summary": 1
-    },
-    {
-      "event": "commit",
-      "rows": 2,
-      "cache": "stale",
-      "summary": null
-    },
-    {
-      "event": "refresh",
-      "rows": 2,
-      "cache": "valid",
-      "summary": 2
+      "scenario": "no_contact",
+      "recommendation": "hold outreach"
     }
-  ]
+  ],
+  "draft": {
+    "mode": "mock",
+    "preview": "Hi Creator A, I enjoyed “My everyday finds”. Would you like to try a sample for a review?",
+    "template_fallback_checked": true
+  },
+  "event_replay": [
+    {
+      "simulated": "invitation sent",
+      "active_task": "wait for reply"
+    },
+    {
+      "simulated": "reply received",
+      "active_task": "review reply"
+    },
+    {
+      "simulated": "partnership confirmed",
+      "active_task": "arrange sample"
+    }
+  ],
+  "completed_tasks": 2,
+  "open_tasks": 1
 }

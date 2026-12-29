@@ -14,6 +14,10 @@
 | [04 · 科研证据追溯](cases/scoring.zh-CN.md) | 只调换行序，准确率会变吗？ | [回放 ↗](https://alexlxy1201.github.io/engineering-portfolio/zh/scoring.html#demo) |
 | [05 · 智能体运行框架](cases/runtime.zh-CN.md) | 超时后，第二次写入还会执行吗？ | [回放 ↗](https://alexlxy1201.github.io/engineering-portfolio/zh/runtime.html#demo) |
 
+## 电商系统设计
+
+[四张流程图](commerce/README.md) 记录了线索认领、订单取消、批次追溯和字幕处理中的判断与异常分支。每个案例都附有测试情境，供设计评审时使用。
+
 ## 如何阅读演示
 
 回放展示原项目在本地使用合成数据运行后选取的输出。架构图聚焦演示涉及的模块。私有项目使用功能名称，省略客户资料、内部地址、原始日志、凭证和私有源码。

@@ -14,6 +14,10 @@ I work on business software, AI agents and research tooling. Each case follows a
 | [04 · Research evidence tracing](cases/scoring.md) | Can a row shuffle change an accuracy score? | [Replay ↗](https://alexlxy1201.github.io/engineering-portfolio/scoring.html#demo) |
 | [05 · Minimal Agent Runtime](cases/runtime.md) | What happens to a second tool call after timeout? | [Replay ↗](https://alexlxy1201.github.io/engineering-portfolio/runtime.html#demo) |
 
+## Commerce design notes
+
+[Four workflow diagrams in Chinese](commerce/README.md) cover lead assignment, order cancellation, batch traceability and video subtitles. Each includes test scenarios for design review.
+
 ## How to read the demos
 
 The replays show selected outputs captured from local runs with synthetic data. The diagrams focus on the components involved in each example. The private projects use descriptive titles. Client details, internal addresses, original logs, credentials and private source code are excluded.

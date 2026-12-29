@@ -16,7 +16,7 @@ I work on business software, AI agents and research tooling. Each case follows a
 
 ## Commerce design notes
 
-[Four workflow diagrams in Chinese](commerce/README.md) cover lead assignment, order cancellation, batch traceability and video subtitles. Each includes test scenarios for design review.
+[Four case studies in Chinese](commerce/README.md) cover lead assignment, order cancellation, batch traceability and video subtitles. Each includes test scenarios for design review.
 
 ## How to read the demos
 

@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "steps": [
+    {
+      "event": "start",
+      "budget": 10,
+      "requested": 2
+    },
+    {
+      "event": "first tool",
+      "clock": 11,
+      "saved": 1
+    },
+    {
+      "event": "expiry",
+      "status": "RUN_TIMEOUT",
+      "saved": [
+        "A"
+      ]
+    },
+    {
+      "event": "next turn",
+      "paired": 2,
+      "status": "completed",
+      "saved": 1
+    }
+  ]
+}

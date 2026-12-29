@@ -1,0 +1,50 @@
+{
+  "synthetic": true,
+  "steps": [
+    {
+      "event": "inputs",
+      "predictions": [
+        "B,1",
+        "A,0",
+        "D,1",
+        "C,0"
+      ],
+      "labels": [
+        "A,0",
+        "B,1",
+        "C,0",
+        "D,1"
+      ]
+    },
+    {
+      "event": "file_order",
+      "score": "0/4"
+    },
+    {
+      "event": "sample_id",
+      "score": "4/4"
+    },
+    {
+      "event": "duplicate",
+      "predictions": [
+        "A,1",
+        "A,0",
+        "D,1",
+        "C,0"
+      ],
+      "score": null,
+      "outcome": "rejected"
+    },
+    {
+      "event": "mismatched",
+      "predictions": [
+        "E,1",
+        "A,0",
+        "D,1",
+        "C,0"
+      ],
+      "score": null,
+      "outcome": "rejected"
+    }
+  ]
+}

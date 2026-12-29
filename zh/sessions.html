@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="两位操作员申请控制同一台共享设备。第一位断线、第二位接手后，旧会话迟到的释放消息可能打断新的操作。">
+<title>远程协作系统 · 工程作品集 · Alexlxy1201</title>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../controls.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">跳至正文</a>
+<header><nav class="wrap">
+<a class="brand" href="index.html"><img src="../assets/mark.svg" width="32" height="33" alt="">Alexlxy1201</a>
+<div class="navlinks">
+<a class="lang" href="../sessions.html" lang="en">English</a>
+<a class="git" href="https://github.com/Alexlxy1201/engineering-portfolio"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-4c0-1 .3-1.5.8-2-3-.3-6.3-1.3-6.3-6A4.9 4.9 0 0 1 5 5.5C4.6 4.5 4.8 3 5 2.5c1 0 2.5.6 3.7 1.4a12.9 12.9 0 0 1 6.6 0c1.2-.8 2.7-1.4 3.7-1.4 .2 .5 .4 2 0 3A4.9 4.9 0 0 1 20.5 9c0 4.7-3.3 5.7-6.3 6 .5.5.8 1 .8 2v4M9 19c-5 1-4-2-6-2.5"/></svg> GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></nav></header>
+<main class="wrap" id="main"><div class="backrow"><a href="index.html#works"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3l7-7m-7 7 7 7"/></svg>全部项目</a><span>03 / 05</span></div>
+<section class="lead">
+<div><div class="eyebrow">远程协作系统</div>
+<h1>一方断线后，控制权归谁？</h1><p>两位操作员申请控制同一台共享设备。第一位断线、第二位接手后，旧会话迟到的释放消息可能打断新的操作。</p><span class="stack">Python · SSH</span></div>
+<aside><h2>我的技术贡献</h2><ul><li>我参与实现了入站控制与出站会话的隔离，并改进了输入控制权变化时的查看连接管理。</li><li>我补齐网络模块依赖，统一构建与测试的安装方式，并用模拟端点验证控制权互斥、交接和过期消息处理。</li></ul></aside>
+</section>
+<section class="demo" id="demo">
+<div class="sectiontitle"><h2>功能回放</h2><a href="../traces/sessions.json">运行记录 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="player">
+<div class="tracks" aria-label="回放步骤"><button data-go="0"><span>01</span>A 获得控制</button><button data-go="1"><span>02</span>B 同时申请</button><button data-go="2"><span>03</span>A 断开连接</button><button data-go="3"><span>04</span>B 再次申请</button><button data-go="4"><span>05</span>旧释放请求抵达</button></div>
+<div class="monitor"><div class="status"><span>实际运行 · 合成数据</span><span class="count"></span></div>
+<div aria-live="polite" aria-atomic="true"><section data-frame="0" class="frame"><h3>A 获得控制</h3><dl><div><dt>操作员 A</dt><dd class="">控制中</dd></div><div><dt>操作员 B</dt><dd class="">空闲</dd></div><div><dt>有效租约</dt><dd class="">1</dd></div></dl><p>协调器将目标唯一的有效控制租约分配给 A。</p></section><section data-frame="1" class="frame"><h3>B 同时申请</h3><dl><div><dt>操作员 A</dt><dd class="">控制中</dd></div><div><dt>操作员 B</dt><dd class="">空闲</dd></div><div><dt>有效租约</dt><dd class="">1</dd></div></dl><p>A 仍持有租约，第二次请求未增加有效租约数量。</p></section><section data-frame="2" class="frame"><h3>A 断开连接</h3><dl><div><dt>操作员 A</dt><dd class="">已离线</dd></div><div><dt>操作员 B</dt><dd class="">空闲</dd></div><div><dt>有效租约</dt><dd class="">0</dd></div></dl><p>协调器释放旧租约，目标暂时没有控制者。</p></section><section data-frame="3" class="frame"><h3>B 再次申请</h3><dl><div><dt>操作员 A</dt><dd class="">已离线</dd></div><div><dt>操作员 B</dt><dd class="">控制中</dd></div><div><dt>有效租约</dt><dd class="">1</dd></div></dl><p>协调器向 B 分配新的租约，其标识与旧租约不同。</p></section><section data-frame="4" class="frame"><h3>旧释放请求抵达</h3><dl><div><dt>操作员 A</dt><dd class="">已离线</dd></div><div><dt>操作员 B</dt><dd class="">控制中</dd></div><div><dt>有效租约</dt><dd class="">1</dd></div></dl><p>过期请求不能清除新租约，控制权仍归 B。</p></section></div>
+<div class="transport"><button class="primary" data-play data-start="播放" data-pause="暂停" data-again="重播"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l14 9-14 9z" fill="currentColor" stroke="none"/></svg><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h3v16H7zm7 0h3v16h-3z" fill="currentColor" stroke="none"/></svg><span>播放</span></button><div class="progress" aria-hidden="true"><i></i></div><button data-dir="-1" aria-label="上一步"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button data-dir="1" aria-label="下一步"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div></div></div>
+<p class="caption">会话协调模块使用三个模拟端点在内存中运行。本次回放未连接 SSH、操作真实桌面或执行跨机升级。</p></section>
+<section class="architecture"><div class="sectiontitle"><h2>系统架构</h2><a href="../assets/sessions-zh.svg">查看大图 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7-7 7M3 14v7h7m-7 0 7-7"/></svg></a></div>
+<a class="diagram" href="../assets/sessions-zh.svg"><picture><source media="(max-width: 740px)" width="420" height="440" srcset="../assets/sessions-zh-mobile.svg"><img width="980" height="365" src="../assets/sessions-zh.svg" alt="两位操作员通过同一个会话协调器申请控制。目标同一时间仅有一个有效控制租约。断线会释放租约，延迟的释放请求只有匹配当前租约才生效。"></picture></a>
+<p class="caption">两位操作员通过同一个会话协调器申请控制。目标同一时间仅有一个有效控制租约。断线会释放租约，延迟的释放请求只有匹配当前租约才生效。</p></section>
+<a class="onward" href="scoring.html"><span>下一个项目</span> 科研证据追溯 <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></main>
+<footer class="wrap"><span>演示使用合成数据。私有系统使用功能名称，省略内部部署信息。</span>
+<a href="https://github.com/Alexlxy1201/engineering-portfolio">查看作品集仓库 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+</body></html>

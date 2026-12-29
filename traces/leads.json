@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "steps": [
+    {
+      "event": "initial",
+      "rows": 1,
+      "cache": "valid",
+      "summary": 1
+    },
+    {
+      "event": "write",
+      "rows": 2,
+      "cache": "stale",
+      "summary": null
+    },
+    {
+      "event": "rollback",
+      "rows": 1,
+      "cache": "valid",
+      "summary": 1
+    },
+    {
+      "event": "commit",
+      "rows": 2,
+      "cache": "stale",
+      "summary": null
+    },
+    {
+      "event": "refresh",
+      "rows": 2,
+      "cache": "valid",
+      "summary": 2
+    }
+  ]
+}

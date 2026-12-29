@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "steps": [
+    {
+      "event": "A requests",
+      "owner": "A",
+      "active": 1
+    },
+    {
+      "event": "B requests",
+      "owner": "A",
+      "active": 1
+    },
+    {
+      "event": "A disconnects",
+      "owner": null,
+      "active": 0
+    },
+    {
+      "event": "B retries",
+      "owner": "B",
+      "active": 1
+    },
+    {
+      "event": "stale release",
+      "owner": "B",
+      "active": 1
+    }
+  ]
+}

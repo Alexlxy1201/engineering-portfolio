@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "steps": [
+    {
+      "event": "fixture",
+      "net": 200,
+      "tax": 26,
+      "total": 226
+    },
+    {
+      "event": "posting",
+      "status": "POSTED",
+      "debit": 226,
+      "credit": 226
+    },
+    {
+      "event": "export",
+      "documents": 1,
+      "lines": 3,
+      "debit": 226,
+      "credit": 226
+    },
+    {
+      "event": "check",
+      "intact": true
+    },
+    {
+      "event": "edited copy",
+      "debit": 227,
+      "intact": false
+    }
+  ]
+}
